@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taste of Home — Sabor de Casa | Comida caseira brasileira em Richmond, BC</title>
+<meta name="description" content="Feijoada todo sábado, caldos caseiros e o tempero de casa da Klarissa e do Robson. Autêntica comida brasileira em Richmond, BC — encomende pelo WhatsApp. · Authentic Brazilian home cooking in Richmond, BC — order on WhatsApp.">
+<meta name="theme-color" content="#245018">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Karla:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='47' fill='%23fff' stroke='%235BA23A' stroke-width='5'/%3E%3Cpath d='M50 26c-10 7-14 18-9 30 4 7 14 7 18 0 5-12 1-23-9-30z' fill='%23B5422A'/%3E%3Cpath d='M50 32v24' stroke='%23fff' stroke-width='2.5'/%3E%3Cpath d='M58 60c6-2 12-1 18 2M58 66c6-2 12-2 18 1' stroke='%233C7A2B' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --verde:    #3C7A2B;   /* brand green (mid)            */
+    --verde-dk: #245018;   /* deep green — dark sections   */
+    --verde-dk2:#1C3E12;   /* darkest green — hero/footer  */
+    --verde-lt: #5BA23A;   /* bright logo green (accents)  */
+    --laranja:  #E68A2B;   /* orange — primary CTA / tags  */
+    --laranja-dk:#C86E17;  /* orange hover / small text    */
+    --rust:     #B5422A;   /* leaf red — accent            */
+    --kraft:    #C7A277;   /* kraft paper                  */
+    --creme:    #F5EEDF;   /* warm cream bg                */
+    --creme-2:  #ECE0CB;   /* deeper cream / alt sections  */
+    --papel:    #FFFDF6;   /* card paper                   */
+    --ink:      #2A2820;   /* text on cream                */
+    --ink-soft: #6C6350;   /* muted text on cream          */
+    --cream-soft:#CFE0C2;  /* muted text on dark green     */
+    --wpp:      #25D366;
+    --line:     rgba(42,40,32,0.14);
+    --line-dk:  rgba(245,238,223,0.16);
+    --focus:    #E68A2B;
+
+    --display: 'Young Serif', Georgia, 'Times New Roman', serif;
+    --body: 'Karla', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --hand: 'Caveat', 'Comic Sans MS', cursive;
+
+    --container: 1180px;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 18px 44px -22px rgba(28,20,10,0.5);
+    --shadow-soft: 0 10px 30px -18px rgba(28,20,10,0.4);
+  }
+
+  *,*::before,*::after{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; -webkit-text-size-adjust:100%; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    *,*::before,*::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
+  }
+
+  body{
+    margin:0; font-family: var(--body);
+    font-size: 1.0625rem; line-height: 1.65; color: var(--ink);
+    background: var(--creme);
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  img{ max-width:100%; display:block; }
+  a{ color: inherit; text-decoration: none; }
+  ul{ margin:0; padding:0; list-style:none; }
+  button{ font-family: inherit; }
+  h1,h2,h3,h4{ margin:0; font-family: var(--display); font-weight:400; line-height:1.08; letter-spacing:-0.005em; }
+  :focus-visible{ outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+
+  .container{ width:100%; max-width: var(--container); margin:0 auto; padding: 0 22px; }
+
+  .section{ padding: 68px 0; position:relative; }
+  .section[id]{ scroll-margin-top: 82px; }
+  .section--dark{ background: var(--verde-dk); color: var(--creme); }
+  .section--creme2{ background: var(--creme-2); }
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:.5em;
+    font-family: var(--body); font-size:.74rem; font-weight:700;
+    letter-spacing:.2em; text-transform: uppercase; color: var(--rust);
+    margin: 0 0 14px;
+  }
+  .section--dark .eyebrow{ color: var(--laranja); }
+  .eyebrow::before{ content:""; width:26px; height:2px; background: currentColor; opacity:.7; }
+
+  .lead{ font-size: 1.14rem; color: var(--ink-soft); max-width: 46ch; }
+  .section--dark .lead{ color: var(--cream-soft); }
+
+  /* flags */
+  .flags{ display:inline-flex; gap:5px; align-items:center; vertical-align:middle; }
+  .flag{ border-radius:3px; box-shadow:0 0 0 1px rgba(0,0,0,.18); display:block; }
+
+  /* ---------------- buttons ---------------- */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:.6em;
+    font-weight:700; font-size:1rem; line-height:1;
+    padding: 15px 24px; border-radius: 999px; border:2px solid transparent; cursor:pointer;
+    transition: transform .18s ease, box-shadow .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
+    white-space: nowrap;
+  }
+  .btn svg{ width:19px; height:19px; flex:0 0 auto; }
+  .btn--primary{ background: var(--laranja); color:#fff; box-shadow: 0 12px 26px -12px rgba(230,138,43,.75); }
+  .btn--primary:hover{ background: var(--laranja-dk); transform: translateY(-2px); }
+  .btn--ghost{ background: transparent; color: inherit; border-color: currentColor; }
+  .btn--ghost:hover{ background: rgba(255,255,255,.10); transform: translateY(-2px); }
+  .section:not(.section--dark) .btn--ghost{ color: var(--verde-dk); border-color: rgba(60,122,43,.5); }
+  .section:not(.section--dark) .btn--ghost:hover{ background: rgba(60,122,43,.08); }
+  .btn--green{ background: var(--verde); color:#fff; box-shadow: 0 12px 26px -14px rgba(60,122,43,.8); }
+  .btn--green:hover{ background: var(--verde-dk); transform: translateY(-2px); }
+  .btn--sm{ padding: 11px 17px; font-size:.9rem; }
+
+  /* ---------------- header ---------------- */
+  .site-header{
+    position: sticky; top:0; z-index: 60;
+    background: rgba(28,62,18,.86);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom:1px solid var(--line-dk); color: var(--creme);
+  }
+  .header-inner{ display:flex; align-items:center; gap:16px; height:66px; }
+  .brand{ display:flex; align-items:center; gap:10px; margin-right:auto; }
+  .brand-logo{ height:54px; width:auto; display:block; background:#fff; border-radius:14px; padding:4px 8px; box-shadow:0 3px 12px rgba(0,0,0,.22); }
+  .brand-fallback{ align-items:center; gap:10px; }
+  .brand-fallback .fmark{ width:40px; height:40px; }
+  .brand-fallback .ftxt{ display:flex; flex-direction:column; line-height:1; }
+  .brand-fallback .fname{ font-family: var(--display); font-size:1.12rem; color: var(--creme); white-space:nowrap; }
+  .brand-fallback .fsub{ font-family: var(--hand); font-size:1rem; color: var(--laranja); margin-top:1px; }
+
+  .nav{ display:none; align-items:center; gap:26px; }
+  .nav a{ font-size:.94rem; font-weight:600; color: var(--cream-soft); position:relative; padding:4px 0; transition: color .2s; }
+  .nav a:hover{ color:#fff; }
+  .nav a::after{ content:""; position:absolute; left:0; right:100%; bottom:-2px; height:2px; background: var(--laranja); transition: right .25s ease; }
+  .nav a:hover::after{ right:0; }
+
+  .header-actions{ display:flex; align-items:center; gap:10px; }
+  .lang{ display:inline-flex; align-items:center; border:1.5px solid var(--line-dk); border-radius:999px; padding:3px; gap:2px; background: rgba(0,0,0,.18); }
+  .lang button{ border:0; background:transparent; color: var(--cream-soft); font-weight:700; font-size:.78rem; letter-spacing:.03em; padding:6px 11px; border-radius:999px; cursor:pointer; transition: all .18s; }
+  .lang button[aria-pressed="true"]{ background: var(--laranja); color:#fff; }
+  .hdr-wpp{ display:none; }
+
+  .burger{ display:inline-flex; flex-direction:column; justify-content:center; gap:5px; width:44px; height:40px; border:1.5px solid var(--line-dk); border-radius:12px; background: rgba(0,0,0,.18); cursor:pointer; }
+  .burger span{ display:block; width:20px; height:2px; margin:0 auto; background: var(--creme); transition: transform .25s, opacity .2s; }
+  .burger[aria-expanded="true"] span:nth-child(1){ transform: translateY(7px) rotate(45deg); }
+  .burger[aria-expanded="true"] span:nth-child(2){ opacity:0; }
+  .burger[aria-expanded="true"] span:nth-child(3){ transform: translateY(-7px) rotate(-45deg); }
+  .mobile-nav{ display:none; flex-direction:column; gap:2px; background: var(--verde-dk); border-top:1px solid var(--line-dk); padding: 10px 22px 20px; }
+  .mobile-nav.open{ display:flex; }
+  .mobile-nav a{ padding:13px 6px; font-weight:600; color: var(--creme); border-bottom:1px solid var(--line-dk); }
+  .mobile-nav a:last-of-type{ border-bottom:0; }
+  .mobile-nav .btn{ margin-top:12px; }
+
+  /* ---------------- photo placeholder (graceful if image missing) ---------------- */
+  .ph{ position:relative; overflow:hidden; background: linear-gradient(150deg, var(--verde), var(--verde-dk2)); }
+  .ph img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:2; }
+  .ph--warm{ background: linear-gradient(150deg, var(--laranja), var(--rust)); }
+  .ph--kraft{ background: linear-gradient(150deg, #d7b485, #a97e4f); }
+  .ph__leaf{ position:absolute; inset:0; margin:auto; width:44%; max-width:150px; opacity:.5; z-index:1; }
+  .ph__tag{ position:absolute; left:0; right:0; bottom:0; z-index:3; padding:14px 16px; color:#fff; font-family:var(--hand); font-size:1.5rem; background:linear-gradient(to top, rgba(0,0,0,.55), transparent); }
+
+  /* ---------------- hero ---------------- */
+  .hero{
+    background:
+      radial-gradient(115% 90% at 88% -10%, rgba(230,138,43,.22), transparent 55%),
+      radial-gradient(90% 80% at -5% 110%, rgba(91,162,58,.28), transparent 52%),
+      var(--verde-dk2);
+    color: var(--creme); position:relative; overflow:hidden; padding: 46px 0 0;
+  }
+  .hero__grid{ display:grid; grid-template-columns: 1fr; gap:30px; align-items:center; }
+  .hero__badges{ display:flex; flex-wrap:wrap; gap:9px; margin-bottom:20px; }
+  .chip{ display:inline-flex; align-items:center; gap:.5em; font-size:.78rem; font-weight:700; letter-spacing:.02em; padding:7px 13px; border-radius:999px; background: rgba(245,238,223,.08); border:1px solid var(--line-dk); color: var(--creme); }
+  .chip svg{ width:15px; height:15px; color: var(--laranja); }
+  .chip--sat{ background: var(--laranja); color:#fff; border-color: transparent; }
+  .chip--sat svg{ color:#fff; }
+  .hero h1{ font-size: clamp(2.5rem, 8.4vw, 4.2rem); line-height:1.03; margin-bottom:20px; letter-spacing:-0.015em; }
+  .hero h1 em{ font-style:normal; color: var(--laranja); }
+  .hero__sub{ font-size:1.15rem; color: var(--cream-soft); max-width: 42ch; margin-bottom:28px; }
+  .hero__cta{ display:flex; flex-wrap:wrap; gap:12px; }
+  .hero__note{ margin-top:20px; font-family: var(--hand); font-size:1.3rem; color: var(--laranja); display:flex; align-items:center; gap:8px; }
+  .hero__note svg{ width:20px; height:20px; }
+
+  .hero__photo{ position:relative; }
+  .hero__photo .ph{ border-radius: 22px; aspect-ratio: 4/5; box-shadow: 0 30px 60px -28px rgba(0,0,0,.6); border:6px solid rgba(255,255,255,.08); }
+  .hero__photo .ph__tag{ text-align:right; padding-left:110px; }
+  .hero__seal{ position:absolute; bottom:-16px; left:-14px; width:96px; height:96px; background:#fff; border-radius:50%; padding:6px; box-shadow: var(--shadow); z-index:4; }
+  .hero__seal img{ width:100%; height:100%; object-fit:contain; border-radius:50%; }
+  .hero__wave{ display:block; width:100%; height:auto; margin-top:34px; }
+
+  /* ---------------- trust strip ---------------- */
+  .trust{ background: var(--laranja); color:#fff; }
+  .trust ul{ display:flex; flex-wrap:wrap; justify-content:center; gap:10px 30px; padding:16px 0; }
+  .trust li{ display:inline-flex; align-items:center; gap:9px; font-weight:700; font-size:.92rem; }
+  .trust svg{ width:18px; height:18px; }
+
+  /* ---------------- section head ---------------- */
+  .sec-head{ max-width: 62ch; margin-bottom: 40px; }
+  .sec-head h2{ font-size: clamp(1.9rem, 5.6vw, 2.85rem); margin-bottom:14px; }
+  .sec-head p{ color: var(--ink-soft); font-size:1.1rem; margin:0; }
+  .section--dark .sec-head p{ color: var(--cream-soft); }
+
+  /* ---------------- about ---------------- */
+  .about-grid{ display:grid; grid-template-columns:1fr; gap:34px; align-items:center; }
+  .about-photos{ display:grid; grid-template-columns: 1fr 1fr; gap:12px; }
+  .about-photos .ph{ border-radius: var(--radius); box-shadow: var(--shadow); }
+  .about-photos .p1{ grid-column: 1 / -1; aspect-ratio: 16/9; }
+  .about-photos .p2{ aspect-ratio: 1/1; }
+  .about-photos .p3{ aspect-ratio: 1/1; }
+  .about-body p{ margin:0 0 18px; }
+  .about-body p.big{ font-size:1.22rem; color: var(--ink); font-family: var(--display); line-height:1.32; }
+  .signoff{ font-family: var(--hand); font-size:1.7rem; color: var(--rust); margin-top:6px; }
+
+  /* ---------------- menu ---------------- */
+  .feijoada{ display:grid; grid-template-columns:1fr; border-radius: var(--radius); overflow:hidden; box-shadow: var(--shadow); background: var(--verde-dk); color: var(--creme); margin-bottom:30px; }
+  .feijoada .ph{ min-height: 260px; }
+  .feijoada__body{ padding: 28px 26px 30px; }
+  .feijoada__body .tag{ display:inline-block; font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#fff; background: var(--laranja); padding:5px 12px; border-radius:999px; margin-bottom:14px; }
+  .feijoada__body h3{ font-size: clamp(1.8rem,5.5vw,2.5rem); margin-bottom:12px; }
+  .feijoada__body p{ color: var(--cream-soft); margin:0 0 22px; }
+  .feijoada__foot{ display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
+  .feijoada__price{ font-family: var(--display); font-size:2.1rem; color: var(--laranja); line-height:1; }
+  .feijoada__price small{ display:block; font-family: var(--body); font-weight:600; font-size:.8rem; color: var(--cream-soft); letter-spacing:.02em; margin-top:4px; }
+
+  .caldos-head{ display:grid; grid-template-columns:1fr; gap:22px; align-items:center; margin-bottom:26px; }
+  .caldos-head .ph{ border-radius: var(--radius); aspect-ratio:16/10; box-shadow: var(--shadow-soft); }
+  .caldos-head h3{ font-size: clamp(1.6rem,4.6vw,2.1rem); margin-bottom:10px; }
+  .caldos-head p{ color: var(--ink-soft); margin:0; }
+  .caldos-head .price-pill{ display:inline-flex; align-items:baseline; gap:8px; margin-top:14px; background: var(--verde); color:#fff; padding:8px 16px; border-radius:999px; font-weight:700; }
+  .caldos-head .price-pill b{ font-family:var(--display); font-size:1.3rem; font-weight:400; }
+
+  .caldos-grid{ display:grid; grid-template-columns:1fr; gap:16px; }
+  .caldo{ background: var(--papel); border:1px solid var(--line); border-left:5px solid var(--verde-lt); border-radius: var(--radius-sm); padding:20px 22px; box-shadow: var(--shadow-soft); transition: transform .2s ease, box-shadow .2s ease; }
+  .caldo:hover{ transform: translateY(-3px); box-shadow: var(--shadow); }
+  .caldo__top{ display:flex; align-items:flex-start; justify-content:space-between; gap:14px; margin-bottom:6px; }
+  .caldo h4{ font-size:1.28rem; }
+  .caldo .p{ font-family:var(--display); font-size:1.2rem; color: var(--laranja-dk); white-space:nowrap; }
+  .caldo .p small{ display:block; font-family:var(--body); font-weight:600; font-size:.72rem; color:var(--ink-soft); text-align:right; }
+  .caldo__desc{ font-size:.95rem; color: var(--ink-soft); margin:0 0 16px; }
+
+  /* pratos & marmitas */
+  .menu-sub{ margin:44px 0 22px; padding-top:34px; border-top:1px solid var(--line); }
+  .menu-sub h3{ font-size: clamp(1.6rem,4.6vw,2.1rem); margin-bottom:10px; }
+  .menu-sub p{ color: var(--ink-soft); margin:0; max-width:62ch; }
+  .menu-sub .tagline{ display:inline-flex; align-items:center; gap:8px; margin-top:14px; font-weight:700; font-size:.82rem; letter-spacing:.1em; text-transform:uppercase; color: var(--verde); background: rgba(60,122,43,.12); padding:7px 14px; border-radius:999px; }
+  .plates-grid{ display:grid; grid-template-columns:1fr; gap:16px; }
+  .plate{ background: var(--papel); border:1px solid var(--line); border-radius: var(--radius); overflow:hidden; box-shadow: var(--shadow-soft); display:flex; flex-direction:column; transition: transform .2s ease, box-shadow .2s ease; }
+  .plate:hover{ transform: translateY(-4px); box-shadow: var(--shadow); }
+  .plate .ph{ aspect-ratio:16/10; }
+  .plate__chip{ position:absolute; top:10px; left:10px; z-index:4; font-size:.64rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:#fff; background: var(--verde); padding:4px 9px; border-radius:999px; box-shadow:0 2px 8px rgba(0,0,0,.25); }
+  .plate__body{ padding:16px 17px 18px; display:flex; flex-direction:column; flex:1; }
+  .plate__body h4{ font-size:1.16rem; margin-bottom:5px; }
+  .plate__body p{ font-size:.9rem; color: var(--ink-soft); margin:0 0 15px; flex:1; }
+  .plate__foot{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .plate__foot .sob{ font-size:.76rem; font-weight:600; color: var(--ink-soft); }
+
+  .menu-note{ display:flex; gap:10px; align-items:flex-start; font-size:.92rem; color: var(--ink-soft); background: var(--papel); border:1px solid var(--line); border-left:4px solid var(--laranja); padding:14px 16px; border-radius: var(--radius-sm); margin-top:28px; }
+  .menu-note svg{ width:18px; height:18px; flex:0 0 auto; color: var(--laranja-dk); margin-top:2px; }
+
+  /* ---------------- process ---------------- */
+  .steps{ display:grid; grid-template-columns:1fr; gap:16px; }
+  .step{ position:relative; background: rgba(255,255,255,.05); border:1px solid var(--line-dk); border-radius: var(--radius); padding: 26px 22px 22px; }
+  .step__n{ font-family: var(--display); font-size:2.2rem; color: var(--laranja); line-height:1; display:block; margin-bottom:12px; }
+  .step h3{ font-size:1.18rem; color:#fff; margin-bottom:8px; }
+  .step p{ font-size:.96rem; color: var(--cream-soft); margin:0; }
+  .step__ic{ position:absolute; top:22px; right:20px; width:26px; height:26px; color: var(--verde-lt); opacity:.85; }
+
+  /* ---------------- testimonials ---------------- */
+  .quotes{ display:grid; grid-template-columns:1fr; gap:18px; }
+  .quote{ background: var(--papel); border:1px solid var(--line); border-radius: var(--radius); padding: 26px 24px; box-shadow: var(--shadow-soft); position:relative; }
+  .quote::before{ content:"\201C"; font-family: var(--display); font-size:4.6rem; line-height:.7; color: var(--laranja); position:absolute; top:16px; right:20px; opacity:.45; }
+  .quote .stars{ color: var(--laranja); letter-spacing:2px; font-size:1rem; margin-bottom:12px; }
+  .quote p{ font-size:1.08rem; color: var(--ink); margin:0 0 18px; position:relative; z-index:1; }
+  .quote .who{ display:flex; align-items:center; gap:12px; }
+  .quote .who .av{ width:42px; height:42px; border-radius:50%; background: linear-gradient(140deg,var(--verde),var(--laranja)); display:flex; align-items:center; justify-content:center; font-family:var(--display); color:#fff; font-size:1.15rem; flex:0 0 auto; }
+  .quote .who b{ font-weight:700; }
+  .quote .who span{ display:block; font-size:.84rem; color: var(--ink-soft); }
+
+  /* ---------------- location ---------------- */
+  .loc-grid{ display:grid; grid-template-columns:1fr; gap:30px; align-items:start; }
+  .loc-info{ display:grid; gap:14px; margin:22px 0 26px; }
+  .loc-info li{ display:flex; gap:12px; align-items:flex-start; }
+  .loc-info svg{ width:22px; height:22px; color: var(--laranja); flex:0 0 auto; margin-top:2px; }
+  .loc-info b{ display:block; color:#fff; }
+  .loc-info span{ color: var(--cream-soft); font-size:.95rem; }
+  .map-card{ border-radius: var(--radius); overflow:hidden; box-shadow: var(--shadow); background: linear-gradient(160deg,#2f6320,#173810); border:1px solid var(--line-dk); padding:26px; min-height:280px; position:relative; display:flex; flex-direction:column; justify-content:flex-end; }
+  .map-card .pin{ position:absolute; top:26px; right:26px; width:52px; height:52px; color: var(--laranja); }
+  .map-card__grid{ position:absolute; inset:0; opacity:.5; background-image: linear-gradient(var(--line-dk) 1px, transparent 1px), linear-gradient(90deg,var(--line-dk) 1px, transparent 1px); background-size: 34px 34px; -webkit-mask-image: radial-gradient(circle at 70% 30%, #000, transparent 75%); mask-image: radial-gradient(circle at 70% 30%, #000, transparent 75%); }
+  .map-card h3{ color:#fff; font-size:1.5rem; position:relative; }
+  .map-card p{ color: var(--laranja); font-weight:700; margin:6px 0 0; position:relative; font-family: var(--hand); font-size:1.4rem; display:flex; align-items:center; gap:8px; }
+
+  /* ---------------- final CTA ---------------- */
+  .final{ background: linear-gradient(140deg, var(--laranja), var(--verde)); color:#fff; text-align:center; }
+  .final h2{ font-size: clamp(2rem,6.5vw,3.1rem); max-width:20ch; margin:0 auto 10px; color:#fff; }
+  .final p{ font-size:1.14rem; margin:0 auto 26px; max-width:44ch; color: rgba(255,255,255,.94); }
+  .final .btn--primary{ background:#fff; color: var(--verde-dk); box-shadow: 0 16px 30px -14px rgba(0,0,0,.4); }
+  .final .btn--primary:hover{ background:#f3ede0; }
+
+  /* ---------------- footer ---------------- */
+  .footer{ background: var(--verde-dk2); color: var(--cream-soft); padding: 56px 0 30px; }
+  .footer-grid{ display:grid; grid-template-columns:1fr; gap:34px; margin-bottom:36px; }
+  .footer h4{ font-family: var(--body); font-weight:700; font-size:.8rem; letter-spacing:.16em; text-transform:uppercase; color: var(--laranja); margin-bottom:16px; }
+  .footer a{ color: var(--cream-soft); transition: color .2s; }
+  .footer a:hover{ color:#fff; }
+  .footer .f-links li{ margin-bottom:10px; }
+  .footer .f-contact li{ display:flex; gap:11px; align-items:flex-start; margin-bottom:14px; }
+  .footer .f-contact svg{ width:19px; height:19px; color: var(--laranja); flex:0 0 auto; margin-top:3px; }
+  .footer .f-brand .brand-logo{ height:70px; }
+  .footer .f-brand p{ margin:14px 0 0; max-width:34ch; font-size:.95rem; }
+  .footer .socials{ display:flex; gap:10px; margin-top:16px; }
+  .footer .socials a{ width:42px; height:42px; border:1px solid var(--line-dk); border-radius:12px; display:flex; align-items:center; justify-content:center; transition: all .2s; }
+  .footer .socials a:hover{ background: var(--laranja); color:#fff; border-color: var(--laranja); transform: translateY(-2px); }
+  .footer .socials svg{ width:20px; height:20px; }
+  .foot-bottom{ border-top:1px solid var(--line-dk); padding-top:22px; display:flex; flex-wrap:wrap; gap:8px 18px; justify-content:space-between; font-size:.84rem; }
+  .foot-bottom .hand{ font-family: var(--hand); font-size:1.15rem; color: var(--laranja); }
+
+  /* ---------------- floating whatsapp ---------------- */
+  .fab{ position: fixed; right:16px; bottom:16px; z-index:70; display:flex; align-items:center; gap:10px; background: var(--wpp); color:#fff; font-weight:700; font-size:.95rem; padding:13px 18px; border-radius:999px; box-shadow: 0 14px 30px -10px rgba(37,211,102,.7); transition: transform .2s, box-shadow .2s; }
+  .fab:hover{ transform: translateY(-3px) scale(1.02); }
+  .fab svg{ width:24px; height:24px; }
+  .fab .fab__txt{ display:none; }
+
+  /* ---------------- reveal + divider ---------------- */
+  .reveal{ opacity:0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in{ opacity:1; transform:none; }
+  .divider{ display:flex; justify-content:center; align-items:center; gap:10px; padding:8px 0; }
+  .divider svg{ width:120px; height:30px; }
+
+  /* ---------------- responsive ---------------- */
+  @media (min-width: 720px){
+    .section{ padding: 88px 0; }
+    .steps{ grid-template-columns: repeat(2,1fr); }
+    .quotes{ grid-template-columns: repeat(2,1fr); }
+    .caldos-grid{ grid-template-columns: repeat(3,1fr); }
+    .plates-grid{ grid-template-columns: repeat(2,1fr); }
+    .feijoada{ grid-template-columns: 1fr 1.05fr; }
+    .feijoada .ph{ min-height:100%; }
+    .caldos-head{ grid-template-columns: 1fr 1.2fr; }
+    .about-grid{ grid-template-columns: 1fr 1fr; gap:44px; }
+    .loc-grid{ grid-template-columns: 1fr 1fr; gap:44px; }
+    .footer-grid{ grid-template-columns: 1.6fr 1fr 1.3fr; gap:44px; }
+    .fab .fab__txt{ display:inline; }
+    .fab{ right:24px; bottom:24px; }
+    .hero{ padding: 60px 0 0; }
+  }
+  @media (min-width: 940px){
+    .nav{ display:flex; }
+    .burger{ display:none; }
+    .hdr-wpp{ display:inline-flex; }
+    .hero__grid{ grid-template-columns: 1.08fr .92fr; gap:44px; }
+    .steps{ grid-template-columns: repeat(4,1fr); }
+    .quotes{ grid-template-columns: repeat(3,1fr); }
+    .plates-grid{ grid-template-columns: repeat(3,1fr); }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#cardapio" style="position:absolute;left:-999px;top:auto;background:var(--laranja);color:#fff;padding:10px 16px;border-radius:8px;z-index:200;font-weight:700" onfocus="this.style.left='12px';this.style.top='10px'" onblur="this.style.left='-999px'" data-pt="Pular para o cardápio" data-en="Skip to menu">Pular para o cardápio</a>
+
+<!-- ===================== HEADER ===================== -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="Taste of Home — Sabor de Casa">
+      <img class="brand-logo" src="img/logo.jpg" alt="Taste of Home — Sabor de Casa" onload="document.getElementById('brandFallback').style.display='none';" onerror="this.style.display='none';document.getElementById('brandFallback').style.display='flex';">
+      <span class="brand-fallback" id="brandFallback">
+        <svg class="fmark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#fff" stroke="#5BA23A" stroke-width="5"/><path d="M50 26c-10 7-14 18-9 30 4 7 14 7 18 0 5-12 1-23-9-30z" fill="#B5422A"/><path d="M50 32v24" stroke="#fff" stroke-width="2.5"/><path d="M58 60c6-2 12-1 18 2M58 66c6-2 12-2 18 1" stroke="#3C7A2B" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+        <span class="ftxt"><span class="fname">Taste of Home</span><span class="fsub">Sabor de Casa</span></span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Principal">
+      <a href="#sobre"    data-pt="Nossa História" data-en="Our Story">Nossa História</a>
+      <a href="#cardapio" data-pt="Cardápio"        data-en="Menu">Cardápio</a>
+      <a href="#pedir"    data-pt="Como Pedir"      data-en="How to Order">Como Pedir</a>
+      <a href="#feedback" data-pt="Feedback"        data-en="Reviews">Feedback</a>
+      <a href="#local"    data-pt="Localização"     data-en="Location">Localização</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" id="lang-pt" aria-pressed="true"  onclick="setLang('pt')">PT</button>
+        <button type="button" id="lang-en" aria-pressed="false" onclick="setLang('en')">EN</button>
+      </div>
+      <a class="btn btn--primary btn--sm hdr-wpp wa" href="https://wa.me/17789182328"
+         data-msg-pt="Olá! Gostaria de fazer um pedido no Taste of Home 🧡"
+         data-msg-en="Hi! I'd like to place an order with Taste of Home 🧡"
+         data-pt="Pedir Agora" data-en="Order Now">
+        <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9 3 3.5 8.5 3.5 15.4c0 2.4.7 4.7 1.9 6.7L3 29l7.1-2.3c1.9 1 4 1.6 6 1.6 6.9 0 12.5-5.5 12.5-12.4C28.6 8.5 23 3 16 3zm0 22.6c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-4.2 1.4 1.4-4.1-.3-.4a10 10 0 01-1.6-5.5C5.8 9.9 10.4 5.4 16 5.4S26.2 9.9 26.2 15.4 21.6 25.6 16 25.6zm5.7-7.6c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2s-.8 1-1 1.2c-.2.2-.4.2-.7.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.6s-.7-1.7-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.4-1.2 1.2-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.7 5.8 5.1 2.2.9 3 1 4 .9.6-.1 1.8-.8 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg>
+        <span data-pt="Pedir Agora" data-en="Order Now">Pedir Agora</span>
+      </a>
+      <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav" onclick="toggleNav(this)"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Menu móvel">
+    <a href="#sobre"    onclick="closeNav()" data-pt="Nossa História" data-en="Our Story">Nossa História</a>
+    <a href="#cardapio" onclick="closeNav()" data-pt="Cardápio"        data-en="Menu">Cardápio</a>
+    <a href="#pedir"    onclick="closeNav()" data-pt="Como Pedir"      data-en="How to Order">Como Pedir</a>
+    <a href="#feedback" onclick="closeNav()" data-pt="Feedback"        data-en="Reviews">Feedback</a>
+    <a href="#local"    onclick="closeNav()" data-pt="Localização"     data-en="Location">Localização</a>
+    <a class="btn btn--primary wa" href="https://wa.me/17789182328"
+       data-msg-pt="Olá! Gostaria de fazer um pedido no Taste of Home 🧡"
+       data-msg-en="Hi! I'd like to place an order with Taste of Home 🧡"
+       data-pt="Pedir no WhatsApp" data-en="Order on WhatsApp">Pedir no WhatsApp</a>
+  </nav>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<main id="top">
+<section class="hero">
+  <div class="container">
+    <div class="hero__grid">
+      <div class="hero__copy reveal">
+        <p class="eyebrow"><span class="flags" aria-label="Brasil e Canadá"><svg class="flag" viewBox="0 0 28 20" width="22" height="16" aria-hidden="true"><rect width="28" height="20" rx="3" fill="#009C3B"/><path d="M14 3.2l10.4 6.8L14 16.8 3.6 10z" fill="#FEDF00"/><circle cx="14" cy="10" r="4" fill="#002776"/></svg><svg class="flag" viewBox="0 0 28 20" width="22" height="16" aria-hidden="true"><rect width="28" height="20" rx="3" fill="#fff"/><rect width="7" height="20" fill="#D52B1E"/><rect x="21" width="7" height="20" fill="#D52B1E"/><path d="M14 5l1.3 2.9 3-.9-1.1 2.5 1.6.9-1.8 1.4.4 1.9-2.3-.6L14 17l-1.1-2.5-2.3.6.4-1.9-1.8-1.4 1.6-.9L9.7 7l3 .9z" fill="#D52B1E"/></svg></span><span data-pt="Autêntica comida brasileira · Richmond, BC" data-en="Authentic Brazilian food · Richmond, BC">Autêntica comida brasileira · Richmond, BC</span></p>
+        <h1 data-pt="Aquele abraço em forma de <em>prato</em>, direto para a sua mesa." data-en="A warm hug on a <em>plate</em>, delivered right to your table.">Aquele abraço em forma de <em>prato</em>, direto para a sua mesa.</h1>
+        <p class="hero__sub" data-pt="A autêntica comida caseira da Klarissa e do Robson — feijoada todo sábado e caldos quentinhos — pra matar a saudade do Brasil aqui em Richmond." data-en="Klarissa & Robson's authentic Brazilian home cooking — feijoada every Saturday and hearty soups — a real taste of Brazil, here in Richmond.">A autêntica comida caseira da Klarissa e do Robson — feijoada todo sábado e caldos quentinhos — pra matar a saudade do Brasil aqui em Richmond.</p>
+
+        <div class="hero__cta">
+          <a class="btn btn--primary wa" href="https://wa.me/17789182328"
+             data-msg-pt="Olá! Gostaria de fazer um pedido no Taste of Home 🧡"
+             data-msg-en="Hi! I'd like to place an order with Taste of Home 🧡"
+             data-pt="Pedir no WhatsApp" data-en="Order on WhatsApp">
+            <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9 3 3.5 8.5 3.5 15.4c0 2.4.7 4.7 1.9 6.7L3 29l7.1-2.3c1.9 1 4 1.6 6 1.6 6.9 0 12.5-5.5 12.5-12.4C28.6 8.5 23 3 16 3zm0 22.6c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-4.2 1.4 1.4-4.1-.3-.4a10 10 0 01-1.6-5.5C5.8 9.9 10.4 5.4 16 5.4S26.2 9.9 26.2 15.4 21.6 25.6 16 25.6zm5.7-7.6c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2s-.8 1-1 1.2c-.2.2-.4.2-.7.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.6s-.7-1.7-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.4-1.2 1.2-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.7 5.8 5.1 2.2.9 3 1 4 .9.6-.1 1.8-.8 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg>
+            <span data-pt="Pedir no WhatsApp" data-en="Order on WhatsApp">Pedir no WhatsApp</span>
+          </a>
+          <a class="btn btn--ghost" href="#cardapio" data-pt="Ver o cardápio" data-en="See the menu">Ver o cardápio</a>
+        </div>
+
+        <p class="hero__note" data-pt="feito com carinho pela Klarissa & Robson" data-en="made with love by Klarissa & Robson">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.3 2 5 5.3 5c2 0 3.4 1.2 4.2 2.4C10.3 6.2 11.7 5 13.7 5 17 5 18.6 8.3 17 11.7 14.5 16.4 12 21 12 21z"/></svg>
+          <span data-pt="feito com carinho pela Klarissa & Robson" data-en="made with love by Klarissa & Robson">feito com carinho pela Klarissa &amp; Robson</span>
+        </p>
+      </div>
+
+      <div class="hero__photo reveal">
+        <div class="ph">
+          <!-- Photo slot: img/hero-feijoada.jpg (foto da feijoada / dos pratos) -->
+          <img src="img/hero-feijoada.jpg" alt="Feijoada Taste of Home" onerror="this.remove()">
+          <svg class="ph__leaf" viewBox="0 0 100 120" aria-hidden="true"><path d="M50 8C28 26 20 52 32 82c6 15 30 15 36 0 12-30 4-56-18-74z" fill="#fff" opacity=".85"/><path d="M50 16v78" stroke="#3C7A2B" stroke-width="3"/><path d="M50 36c8 3 15 9 20 18M50 52c8 3 15 9 20 18M50 36c-8 3-15 9-20 18M50 52c-8 3-15 9-20 18" stroke="#3C7A2B" stroke-width="2.4" fill="none"/></svg>
+          <span class="ph__tag" data-pt="Feijoada de sábado" data-en="Saturday feijoada">Feijoada de sábado</span>
+        </div>
+        <div class="hero__seal" aria-hidden="true">
+          <img src="img/logo.jpg" alt="" onerror="this.parentNode.style.display='none'">
+        </div>
+      </div>
+    </div>
+  </div>
+  <svg class="hero__wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V26c180 26 360 34 720 0S1260 0 1440 26v34z" fill="#E68A2B"/></svg>
+</section>
+
+<!-- ===================== TRUST STRIP ===================== -->
+<div class="trust">
+  <div class="container">
+    <ul>
+      <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3L22 9.2l-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 7.1-.9z"/></svg><span data-pt="Feita à mão pela Klarissa & Robson" data-en="Handmade by Klarissa & Robson">Feita à mão pela Klarissa &amp; Robson</span></li>
+      <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6a2.5 2.5 0 010 5.5z"/></svg><span data-pt="Richmond, BC · Entrega disponível" data-en="Richmond, BC · Delivery available">Richmond, BC · Entrega disponível</span></li>
+      <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3L22 9.2l-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 7.1-.9z"/></svg><span data-pt="Todo sábado é dia de feijoada" data-en="Every Saturday is feijoada day">Todo sábado é dia de feijoada</span></li>
+      <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 12l5 5L20 7" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-pt="Encomende pelo WhatsApp" data-en="Order by WhatsApp">Encomende pelo WhatsApp</span></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===================== ABOUT ===================== -->
+<section class="section" id="sobre">
+  <div class="container about-grid">
+    <div class="about-photos reveal">
+      <div class="ph p1">
+        <!-- Foto da família Maciel -->
+        <img src="img/familia.png" alt="A família Maciel — Taste of Home" onerror="this.remove()">
+        <svg class="ph__leaf" viewBox="0 0 100 120" aria-hidden="true"><path d="M50 8C28 26 20 52 32 82c6 15 30 15 36 0 12-30 4-56-18-74z" fill="#fff" opacity=".7"/><path d="M50 16v78" stroke="#B5422A" stroke-width="3"/></svg>
+      </div>
+      <div class="ph p2 ph--warm">
+        <!-- Foto do casal Klarissa & Robson -->
+        <img src="img/casal.png" alt="Klarissa e Robson" onerror="this.remove()">
+      </div>
+      <div class="ph p3 ph--kraft">
+        <!-- Foto da feijoada -->
+        <img src="img/feijoada-mesa.png" alt="Feijoada Taste of Home" onerror="this.remove()">
+      </div>
+    </div>
+
+    <div class="about-body reveal">
+      <p class="eyebrow" data-pt="Nossa História" data-en="Our Story">Nossa História</p>
+      <h2 class="sec-head" style="margin-bottom:22px" data-pt="Uma nova fase, o mesmo amor pela cozinha" data-en="A new chapter, the same love for cooking">Uma nova fase, o mesmo amor pela cozinha</h2>
+      <p class="big" data-pt="Tudo começou entre irmãs, dividindo a jornada da bariátrica — uma fase linda que nos fez (re)descobrir o amor pela cozinha." data-en="It all started between sisters, sharing our bariatric journey — a beautiful chapter that made us rediscover our love for cooking.">Tudo começou entre irmãs, dividindo a jornada da bariátrica — uma fase linda que nos fez (re)descobrir o amor pela cozinha.</p>
+      <p data-pt="Morando aqui em Vancouver, percebemos duas coisas: o quanto a comunidade brasileira sente saudade do sabor de casa, e o quanto os canadenses se apaixonam pelos nossos temperos." data-en="Living here in Vancouver, we noticed two things: how much the Brazilian community misses the taste of home, and how much Canadians fall in love with our flavors.">Morando aqui em Vancouver, percebemos duas coisas: o quanto a comunidade brasileira sente saudade do sabor de casa, e o quanto os canadenses se apaixonam pelos nossos temperos.</p>
+      <p data-pt="Foi aí que tudo se encontrou. O Taste of Home é, agora oficialmente, o nosso negócio de comida afetiva — feijoada de sábado, caldos caseiros e pratos feitos à mão pela nossa família, aqui em Richmond." data-en="That's where it all came together. Taste of Home is now, officially, our comfort-food business — Saturday feijoada, homemade soups and dishes made by hand by our family, here in Richmond.">Foi aí que tudo se encontrou. O Taste of Home é, agora oficialmente, o nosso negócio de comida afetiva — feijoada de sábado, caldos caseiros e pratos feitos à mão pela nossa família, aqui em Richmond.</p>
+      <p class="signoff">Klarissa &amp; Robson</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true"><svg viewBox="0 0 120 30" fill="none"><path d="M60 4C52 10 50 18 55 26c2 4 8 4 10 0 5-8 3-16-5-22z" fill="#B5422A"/><path d="M60 7v18" stroke="#fff" stroke-width="1.5"/><path d="M65 16c10-3 22-2 34 2M55 16C45 13 33 14 21 18" stroke="#3C7A2B" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+
+<!-- ===================== MENU ===================== -->
+<section class="section section--creme2" id="cardapio">
+  <div class="container">
+    <div class="sec-head reveal">
+      <p class="eyebrow" data-pt="Cardápio" data-en="Menu">Cardápio</p>
+      <h2 data-pt="Sabor de casa, do jeitinho brasileiro" data-en="Home flavor, the Brazilian way">Sabor de casa, do jeitinho brasileiro</h2>
+      <p data-pt="Feijoada completa todo sábado, caldos caseiros e marmitas fit pra semana toda. Toque para encomendar direto no WhatsApp." data-en="Complete feijoada every Saturday, homemade soups and fit meal-prep for the whole week. Tap to order straight on WhatsApp.">Feijoada completa todo sábado, caldos caseiros e marmitas fit pra semana toda. Toque para encomendar direto no WhatsApp.</p>
+    </div>
+
+    <!-- FEIJOADA HIGHLIGHT -->
+    <div class="feijoada reveal">
+      <div class="ph">
+        <!-- Photo slot: img/feijoada.jpg (foto da feijoada) -->
+        <img src="img/feijoada.jpg" alt="Feijoada completa Taste of Home" onerror="this.remove()">
+        <svg class="ph__leaf" viewBox="0 0 100 120" aria-hidden="true"><path d="M50 8C28 26 20 52 32 82c6 15 30 15 36 0 12-30 4-56-18-74z" fill="#fff" opacity=".8"/><path d="M50 16v78" stroke="#3C7A2B" stroke-width="3"/></svg>
+      </div>
+      <div class="feijoada__body">
+        <span class="tag" data-pt="⭐ Todo sábado é dia de feijoada" data-en="⭐ Every Saturday is feijoada day">⭐ Todo sábado é dia de feijoada</span>
+        <h3 data-pt="Feijoada Completa" data-en="Complete Feijoada">Feijoada Completa</h3>
+        <p data-pt="Feijão preto cozido no capricho com carnes selecionadas. Acompanha arroz branco, farofa (farinha de mandioca torrada), couve refogada e laranja. A tradição brasileira de sábado, pronta na sua mesa." data-en="Slow-cooked black beans with select cuts of meat. Served with white rice, toasted cassava flour (farofa), sautéed collard greens and orange. The Brazilian Saturday tradition, ready on your table.">Feijão preto cozido no capricho com carnes selecionadas. Acompanha arroz branco, farofa (farinha de mandioca torrada), couve refogada e laranja. A tradição brasileira de sábado, pronta na sua mesa.</p>
+        <div class="feijoada__foot">
+          <div class="feijoada__price">$30<small data-pt="por pessoa (CAD)" data-en="per person (CAD)">por pessoa (CAD)</small></div>
+          <a class="btn btn--primary wa" href="https://wa.me/17789182328"
+             data-msg-pt="Olá! Gostaria de encomendar a Feijoada completa ($30/pessoa) 🧡"
+             data-msg-en="Hi! I'd like to order the Complete Feijoada ($30/person) 🧡"
+             data-pt="Encomendar feijoada" data-en="Order feijoada">Encomendar feijoada</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- CALDOS -->
+    <div class="caldos-head reveal">
+      <div class="ph">
+        <!-- Photo slot: img/caldos.jpg (foto dos caldos/sopas) -->
+        <img src="img/caldos.jpg" alt="Caldos caseiros Taste of Home" onerror="this.remove()">
+        <svg class="ph__leaf" viewBox="0 0 100 120" aria-hidden="true"><path d="M50 8C28 26 20 52 32 82c6 15 30 15 36 0 12-30 4-56-18-74z" fill="#fff" opacity=".55"/></svg>
+      </div>
+      <div>
+        <h3 data-pt="Caldos & Sopas Caseiras" data-en="Homemade Soups">Caldos &amp; Sopas Caseiras</h3>
+        <p data-pt="Aquele caldo quentinho que aquece o coração. Perfeitos pra semana corrida — é só esquentar e servir." data-en="A warm bowl that comforts the heart. Perfect for busy weeks — just heat and serve.">Aquele caldo quentinho que aquece o coração. Perfeitos pra semana corrida — é só esquentar e servir.</p>
+        <span class="price-pill"><b>$10</b> <span data-pt="cada · pote de 350ml" data-en="each · 350ml pot">cada · pote de 350ml</span></span>
+      </div>
+    </div>
+
+    <div class="caldos-grid reveal">
+      <article class="caldo">
+        <div class="caldo__top">
+          <h4 data-pt="Cozidão" data-en="Cozidão (Beef & Veg Stew)">Cozidão</h4>
+          <span class="p">$10<small>350ml</small></span>
+        </div>
+        <p class="caldo__desc" data-pt="Cozido brasileiro de carne com legumes, encorpado e reconfortante." data-en="Brazilian beef stew with vegetables — hearty and comforting.">Cozido brasileiro de carne com legumes, encorpado e reconfortante.</p>
+        <a class="btn btn--green btn--sm wa" href="https://wa.me/17789182328" data-msg-pt="Olá! Gostaria de pedir o Caldo: Cozidão (350ml – $10) 🧡" data-msg-en="Hi! I'd like to order the Cozidão soup (350ml – $10) 🧡" data-pt="Pedir Cozidão" data-en="Order Cozidão">Pedir Cozidão</a>
+      </article>
+      <article class="caldo">
+        <div class="caldo__top">
+          <h4 data-pt="Creme de carne com macaxeira" data-en="Beef & Cassava Cream">Creme de carne com macaxeira</h4>
+          <span class="p">$10<small>350ml</small></span>
+        </div>
+        <p class="caldo__desc" data-pt="Creme aveludado de mandioca (macaxeira) com carne desfiada. Puro aconchego." data-en="Velvety cassava cream with shredded beef. Pure comfort.">Creme aveludado de mandioca (macaxeira) com carne desfiada. Puro aconchego.</p>
+        <a class="btn btn--green btn--sm wa" href="https://wa.me/17789182328" data-msg-pt="Olá! Gostaria de pedir o Caldo: Creme de carne com macaxeira (350ml – $10) 🧡" data-msg-en="Hi! I'd like to order the Beef & Cassava Cream soup (350ml – $10) 🧡" data-pt="Pedir este caldo" data-en="Order this soup">Pedir este caldo</a>
+      </article>
+      <article class="caldo">
+        <div class="caldo__top">
+          <h4 data-pt="Caldo verde com frango" data-en="Green Soup with Chicken">Caldo verde com frango</h4>
+          <span class="p">$10<small>350ml</small></span>
+        </div>
+        <p class="caldo__desc" data-pt="Clássico caldo verde com couve e frango — leve, quentinho e saboroso." data-en="Classic Portuguese-style green soup with collard greens and chicken — light and tasty.">Clássico caldo verde com couve e frango — leve, quentinho e saboroso.</p>
+        <a class="btn btn--green btn--sm wa" href="https://wa.me/17789182328" data-msg-pt="Olá! Gostaria de pedir o Caldo verde com frango (350ml – $10) 🧡" data-msg-en="Hi! I'd like to order the Green Soup with Chicken (350ml – $10) 🧡" data-pt="Pedir Caldo verde" data-en="Order Green Soup">Pedir Caldo verde</a>
+      </article>
+      <article class="caldo">
+        <div class="caldo__top">
+          <h4 data-pt="Sopa de frango" data-en="Chicken Noodle Soup">Sopa de frango</h4>
+          <span class="p">$10<small>350ml</small></span>
+        </div>
+        <p class="caldo__desc" data-pt="Sopa de frango com macarrão e legumes — o clássico que abraça." data-en="Chicken soup with noodles and vegetables — the classic that hugs.">Sopa de frango com macarrão e legumes — o clássico que abraça.</p>
+        <a class="btn btn--green btn--sm wa" href="https://wa.me/17789182328" data-msg-pt="Olá! Gostaria de pedir a Sopa de frango (350ml – $10) 🧡" data-msg-en="Hi! I'd like to order the Chicken Noodle Soup (350ml – $10) 🧡" data-pt="Pedir Sopa de frango" data-en="Order Chicken Soup">Pedir Sopa de frango</a>
+      </article>
+      <article class="caldo">
+        <div class="caldo__top">
+          <h4 data-pt="Sopa de brócolis" data-en="Broccoli Soup">Sopa de brócolis</h4>
+          <span class="p">$10<small>350ml</small></span>
+        </div>
+        <p class="caldo__desc" data-pt="Creme de brócolis leve e aveludado — verdinho e reconfortante." data-en="Light, velvety cream of broccoli — green and comforting.">Creme de brócolis leve e aveludado — verdinho e reconfortante.</p>
+        <a class="btn btn--green btn--sm wa" href="https://wa.me/17789182328" data-msg-pt="Olá! Gostaria de pedir a Sopa de brócolis (350ml – $10) 🧡" data-msg-en="Hi! I'd like to order the Broccoli Soup (350ml – $10) 🧡" data-pt="Pedir Sopa de brócolis" data-en="Order Broccoli Soup">Pedir Sopa de brócolis</a>
+      </article>
+    </div>
+
+    <!-- PRATOS & MARMITAS -->
+    <div class="menu-sub reveal">
+      <h3 data-pt="Pratos & Marmitas — fit e tradicional" data-en="Plates & Meals — fit & classic">Pratos &amp; Marmitas — fit e tradicional</h3>
+      <p data-pt="Também preparamos marmitas fit e pratos especiais da semana — do salmão com legumes ao churrasco, do salpicão fit à lasanha de berinjela. O cardápio muda, então consulte os pratos e valores do dia pelo WhatsApp." data-en="We also prepare fit meal-prep boxes and weekly specials — from salmon with vegetables to grilled steak, from fit chicken salad to eggplant lasagna. The menu rotates, so ask for the day's dishes and prices on WhatsApp.">Também preparamos marmitas fit e pratos especiais da semana — do salmão com legumes ao churrasco, do salpicão fit à lasanha de berinjela. O cardápio muda, então consulte os pratos e valores do dia pelo WhatsApp.</p>
+      <span class="tagline" data-pt="✦ Novidades toda semana" data-en="✦ New dishes every week">✦ Novidades toda semana</span>
+    </div>
+
+    <div class="plates-grid reveal">
+      <article class="plate">
+        <div class="ph ph--warm"><span class="plate__chip" data-pt="Fit" data-en="Fit">Fit</span><img src="img/salpicao.jpg" alt="Salpicão" onerror="this.remove()"></div>
+        <div class="plate__body">
+          <h4 data-pt="Salpicão" data-en="Brazilian Chicken Salad">Salpicão</h4>
+          <p data-pt="Salada cremosa de frango. Versão fit sem creme de leite e maionese — ou a tradicional, do jeito que você ama." data-en="Creamy shredded-chicken salad. Fit version without cream or mayo — or the classic, the way you love it.">Salada cremosa de frango. Versão fit sem creme de leite e maionese — ou a tradicional, do jeito que você ama.</p>
+          <div class="plate__foot"><span class="sob" data-pt="valor sob consulta" data-en="price on request">valor sob consulta</span>
+            <a class="btn btn--green btn--sm wa" href="https://wa.me/17789182328" data-msg-pt="Olá! Gostaria de saber o valor e encomendar: Salpicão 🧡" data-msg-en="Hi! I'd like the price and to order: Salpicão (chicken salad) 🧡" data-pt="Consultar" data-en="Ask">Consultar</a></div>
+        </div>
+      </article>
+      <article class="plate">
+        <div class="ph ph--kraft"><img src="img/porco-desfiado.jpg" alt="Porco desfiado ao molho da Lara" onerror="this.remove()"></div>
+        <div class="plate__body">
+          <h4 data-pt="Porco desfiado ao molho da Lara" data-en="Pulled Pork in Lara's Sauce">Porco desfiado ao molho da Lara</h4>
+          <p data-pt="Porco desfiado macio no molho especial da casa. Um clássico irresistível." data-en="Tender pulled pork in our special house sauce. An irresistible classic.">Porco desfiado macio no molho especial da casa. Um clássico irresistível.</p>
+          <div class="plate__foot"><span class="sob" data-pt="valor sob consulta" data-en="price on request">valor sob consulta</span>
+            <a class="btn btn--green btn--sm wa" href="https://wa.me/17789182328" data-msg-pt="Olá! Gostaria de saber o valor e encomendar: Porco desfiado ao molho da Lara 🧡" data-msg-en="Hi! I'd like the price and to order: Pulled Pork in Lara's Sauce 🧡" data-pt="Consultar" data-en="Ask">Consultar</a></div>
+        </div>
+      </article>
+      <article class="plate">
+        <div class="ph"><span class="plate__chip" data-pt="Fit" data-en="Fit">Fit</span><img src="img/salmao.jpg" alt="Salmão com vegetais" onerror="this.remove()"></div>
+        <div class="plate__body">
+          <h4 data-pt="Salmão com vegetais" data-en="Salmon with Vegetables">Salmão com vegetais</h4>
+          <p data-pt="Salmão grelhado com legumes salteados. Leve, nutritivo e saboroso." data-en="Grilled salmon with sautéed vegetables. Light, nourishing and tasty.">Salmão grelhado com legumes salteados. Leve, nutritivo e saboroso.</p>
+          <div class="plate__foot"><span class="sob" data-pt="valor sob consulta" data-en="price on request">valor sob consulta</span>
+            <a class="btn btn--green btn--sm wa" href="https://wa.me/17789182328" data-msg-pt="Olá! Gostaria de saber o valor e encomendar: Salmão com vegetais 🧡" data-msg-en="Hi! I'd like the price and to order: Salmon with Vegetables 🧡" data-pt="Consultar" data-en="Ask">Consultar</a></div>
+        </div>
+      </article>
+      <article class="plate">
+        <div class="ph ph--warm"><span class="plate__chip" data-pt="Fit" data-en="Fit">Fit</span><img src="img/carne-de-sol.jpg" alt="Carne de sol com vegetais" onerror="this.remove()"></div>
+        <div class="plate__body">
+          <h4 data-pt="Carne de sol com vegetais" data-en="Sun-dried Beef with Vegetables">Carne de sol com vegetais</h4>
+          <p data-pt="Carne de sol na medida certa com purê de abóbora e legumes. Aconchego nordestino." data-en="Brazilian sun-dried beef with squash purée and vegetables. Northeastern comfort.">Carne de sol na medida certa com purê de abóbora e legumes. Aconchego nordestino.</p>
+          <div class="plate__foot"><span class="sob" data-pt="valor sob consulta" data-en="price on request">valor sob consulta</span>
+            <a class="btn btn--green btn--sm wa" href="https://wa.me/17789182328" data-msg-pt="Olá! Gostaria de saber o valor e encomendar: Carne de sol com vegetais 🧡" data-msg-en="Hi! I'd like the price and to order: Sun-dried Beef with Vegetables 🧡" data-pt="Consultar" data-en="Ask">Consultar</a></div>
+        </div>
+      </article>
+      <article class="plate">
+        <div class="ph ph--kraft"><img src="img/porco-agridoce.jpg" alt="Porco agridoce" onerror="this.remove()"></div>
+        <div class="plate__body">
+          <h4 data-pt="Porco agridoce" data-en="Sweet & Sour Pork">Porco agridoce</h4>
+          <p data-pt="Cubos de porco ao molho agridoce com legumes crocantes." data-en="Pork in sweet & sour sauce with crisp vegetables.">Cubos de porco ao molho agridoce com legumes crocantes.</p>
+          <div class="plate__foot"><span class="sob" data-pt="valor sob consulta" data-en="price on request">valor sob consulta</span>
+            <a class="btn btn--green btn--sm wa" href="https://wa.me/17789182328" data-msg-pt="Olá! Gostaria de saber o valor e encomendar: Porco agridoce 🧡" data-msg-en="Hi! I'd like the price and to order: Sweet & Sour Pork 🧡" data-pt="Consultar" data-en="Ask">Consultar</a></div>
+        </div>
+      </article>
+      <article class="plate">
+        <div class="ph"><span class="plate__chip" data-pt="Fit" data-en="Fit">Fit</span><img src="img/tira-de-carne.jpg" alt="Tira de carne com vegetais" onerror="this.remove()"></div>
+        <div class="plate__body">
+          <h4 data-pt="Tira de carne com vegetais" data-en="Beef Strips with Vegetables">Tira de carne com vegetais</h4>
+          <p data-pt="Tiras de carne salteadas com legumes coloridos. Prático e cheio de sabor." data-en="Sautéed beef strips with colourful vegetables. Practical and full of flavour.">Tiras de carne salteadas com legumes coloridos. Prático e cheio de sabor.</p>
+          <div class="plate__foot"><span class="sob" data-pt="valor sob consulta" data-en="price on request">valor sob consulta</span>
+            <a class="btn btn--green btn--sm wa" href="https://wa.me/17789182328" data-msg-pt="Olá! Gostaria de saber o valor e encomendar: Tira de carne com vegetais 🧡" data-msg-en="Hi! I'd like the price and to order: Beef Strips with Vegetables 🧡" data-pt="Consultar" data-en="Ask">Consultar</a></div>
+        </div>
+      </article>
+      <article class="plate">
+        <div class="ph ph--warm"><img src="img/churrasco.jpg" alt="Churrasco" onerror="this.remove()"></div>
+        <div class="plate__body">
+          <h4 data-pt="Churrasco" data-en="Grilled Steak (Churrasco)">Churrasco</h4>
+          <p data-pt="Corte grelhado no ponto certo, com acompanhamento. Sabor de churrasco brasileiro." data-en="Steak grilled to the perfect point, with a side. Real Brazilian churrasco flavour.">Corte grelhado no ponto certo, com acompanhamento. Sabor de churrasco brasileiro.</p>
+          <div class="plate__foot"><span class="sob" data-pt="valor sob consulta" data-en="price on request">valor sob consulta</span>
+            <a class="btn btn--green btn--sm wa" href="https://wa.me/17789182328" data-msg-pt="Olá! Gostaria de saber o valor e encomendar: Churrasco 🧡" data-msg-en="Hi! I'd like the price and to order: Grilled Steak (Churrasco) 🧡" data-pt="Consultar" data-en="Ask">Consultar</a></div>
+        </div>
+      </article>
+      <article class="plate">
+        <div class="ph ph--kraft"><span class="plate__chip" data-pt="Fit" data-en="Fit">Fit</span><img src="img/lasanha-berinjela.jpg" alt="Lasanha de berinjela" onerror="this.remove()"></div>
+        <div class="plate__body">
+          <h4 data-pt="Lasanha de berinjela" data-en="Eggplant Lasagna">Lasanha de berinjela</h4>
+          <p data-pt="Lasanha leve de berinjela gratinada — todo o sabor, mais levinha." data-en="Light gratinated eggplant lasagna — all the flavour, lighter.">Lasanha leve de berinjela gratinada — todo o sabor, mais levinha.</p>
+          <div class="plate__foot"><span class="sob" data-pt="valor sob consulta" data-en="price on request">valor sob consulta</span>
+            <a class="btn btn--green btn--sm wa" href="https://wa.me/17789182328" data-msg-pt="Olá! Gostaria de saber o valor e encomendar: Lasanha de berinjela 🧡" data-msg-en="Hi! I'd like the price and to order: Eggplant Lasagna 🧡" data-pt="Consultar" data-en="Ask">Consultar</a></div>
+        </div>
+      </article>
+      <article class="plate">
+        <div class="ph"><span class="plate__chip" data-pt="Acompanhamento" data-en="Side">Acompanhamento</span><img src="img/arroz-selvagem.jpg" alt="Arroz selvagem com cogumelos" onerror="this.remove()"></div>
+        <div class="plate__body">
+          <h4 data-pt="Arroz selvagem com cogumelos" data-en="Wild Rice with Mushrooms">Arroz selvagem com cogumelos</h4>
+          <p data-pt="Arroz selvagem soltinho com cogumelos salteados. Um acompanhamento especial." data-en="Fluffy wild rice with sautéed mushrooms. A special side dish.">Arroz selvagem soltinho com cogumelos salteados. Um acompanhamento especial.</p>
+          <div class="plate__foot"><span class="sob" data-pt="valor sob consulta" data-en="price on request">valor sob consulta</span>
+            <a class="btn btn--green btn--sm wa" href="https://wa.me/17789182328" data-msg-pt="Olá! Gostaria de saber o valor e encomendar: Arroz selvagem com cogumelos 🧡" data-msg-en="Hi! I'd like the price and to order: Wild Rice with Mushrooms 🧡" data-pt="Consultar" data-en="Ask">Consultar</a></div>
+        </div>
+      </article>
+      <article class="plate">
+        <div class="ph ph--warm"><span class="plate__chip" data-pt="Acompanhamento" data-en="Side">Acompanhamento</span><img src="img/farofa-carne-seca.jpg" alt="Farofa de carne seca" onerror="this.remove()"></div>
+        <div class="plate__body">
+          <h4 data-pt="Farofa de carne seca" data-en="Dried-Beef Farofa">Farofa de carne seca</h4>
+          <p data-pt="Farofa crocante com carne seca desfiada. O acompanhamento que não pode faltar." data-en="Crunchy toasted cassava farofa with shredded dried beef. The must-have side.">Farofa crocante com carne seca desfiada. O acompanhamento que não pode faltar.</p>
+          <div class="plate__foot"><span class="sob" data-pt="valor sob consulta" data-en="price on request">valor sob consulta</span>
+            <a class="btn btn--green btn--sm wa" href="https://wa.me/17789182328" data-msg-pt="Olá! Gostaria de saber o valor e encomendar: Farofa de carne seca 🧡" data-msg-en="Hi! I'd like the price and to order: Dried-Beef Farofa 🧡" data-pt="Consultar" data-en="Ask">Consultar</a></div>
+        </div>
+      </article>
+      <article class="plate">
+        <div class="ph ph--kraft"><span class="plate__chip" data-pt="Sem açúcar" data-en="Sugar-free">Sem açúcar</span><img src="img/donald.jpg" alt="Donald sem açúcar" onerror="this.remove()"></div>
+        <div class="plate__body">
+          <h4 data-pt="Donald sem açúcar" data-en="Sugar-free “Donald”">Donald sem açúcar</h4>
+          <p data-pt="Nosso docinho fit sem açúcar, com cobertura de frutas vermelhas. Matar a vontade sem culpa." data-en="Our sugar-free fit treat, topped with berries. Curb the craving, guilt-free.">Nosso docinho fit sem açúcar, com cobertura de frutas vermelhas. Matar a vontade sem culpa.</p>
+          <div class="plate__foot"><span class="sob" data-pt="valor sob consulta" data-en="price on request">valor sob consulta</span>
+            <a class="btn btn--green btn--sm wa" href="https://wa.me/17789182328" data-msg-pt="Olá! Gostaria de saber o valor e encomendar: Donald sem açúcar (doce fit) 🧡" data-msg-en="Hi! I'd like the price and to order: Sugar-free Donald (fit treat) 🧡" data-pt="Consultar" data-en="Ask">Consultar</a></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="menu-note reveal">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg>
+      <span data-pt="Feijoada aos sábados — encomende com antecedência. Sabores dos caldos podem variar conforme o dia; confirme a disponibilidade pelo WhatsApp." data-en="Feijoada on Saturdays — please order ahead. Soup flavours may vary by day; confirm availability on WhatsApp.">Feijoada aos sábados — encomende com antecedência. Sabores dos caldos podem variar conforme o dia; confirme a disponibilidade pelo WhatsApp.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROCESS ===================== -->
+<section class="section section--dark" id="pedir">
+  <div class="container">
+    <div class="sec-head reveal">
+      <p class="eyebrow" data-pt="Como Pedir" data-en="How to Order">Como Pedir</p>
+      <h2 data-pt="Pedir é simples — e tudo pelo WhatsApp" data-en="Ordering is simple — all on WhatsApp">Pedir é simples — e tudo pelo WhatsApp</h2>
+      <p data-pt="Sem app, sem cadastro. Você fala com a gente do mesmo jeito que fala com a família." data-en="No app, no sign-up. You talk to us just like you'd talk to family.">Sem app, sem cadastro. Você fala com a gente do mesmo jeito que fala com a família.</p>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><span class="step__n">01</span>
+        <svg class="step__ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h16v12H7l-3 3z"/></svg>
+        <h3 data-pt="Peça pelo WhatsApp" data-en="Order on WhatsApp">Peça pelo WhatsApp</h3>
+        <p data-pt="Escolha a feijoada ou os caldos e combine a data de entrega ou retirada." data-en="Pick the feijoada or soups and set a delivery or pickup date.">Escolha a feijoada ou os caldos e combine a data de entrega ou retirada.</p>
+      </div>
+      <div class="step"><span class="step__n">02</span>
+        <svg class="step__ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1"/><path d="M3 10h18"/></svg>
+        <h3 data-pt="Confirme o pagamento" data-en="Confirm payment">Confirme o pagamento</h3>
+        <p data-pt="A gente manda o total e você confirma pra começarmos a preparar." data-en="We send the total and you confirm so we can get cooking.">A gente manda o total e você confirma pra começarmos a preparar.</p>
+      </div>
+      <div class="step"><span class="step__n">03</span>
+        <svg class="step__ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 3v6a6 6 0 0012 0V3M4 21h16"/></svg>
+        <h3 data-pt="Preparamos na hora" data-en="We cook it fresh">Preparamos na hora</h3>
+        <p data-pt="Cada panela é feita à mão na nossa cozinha em Richmond." data-en="Every pot is made by hand in our Richmond kitchen.">Cada panela é feita à mão na nossa cozinha em Richmond.</p>
+      </div>
+      <div class="step"><span class="step__n">04</span>
+        <svg class="step__ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13v9H1zM14 9h4l3 3v3h-7z"/><circle cx="5.5" cy="17.5" r="1.6" fill="currentColor"/><circle cx="17.5" cy="17.5" r="1.6" fill="currentColor"/></svg>
+        <h3 data-pt="Entrega ou retirada" data-en="Delivery or pickup">Entrega ou retirada</h3>
+        <p data-pt="Levamos até você em Richmond e região, ou você combina a retirada." data-en="We deliver across Richmond & nearby, or you arrange a pickup.">Levamos até você em Richmond e região, ou você combina a retirada.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TESTIMONIALS ===================== -->
+<section class="section" id="feedback">
+  <div class="container">
+    <div class="sec-head reveal">
+      <p class="eyebrow" data-pt="Feedback" data-en="Reviews">Feedback</p>
+      <h2 data-pt="Quem prova, aprova" data-en="What our customers say">Quem prova, aprova</h2>
+      <p data-pt="Um pouquinho do carinho que a gente recebe da comunidade." data-en="A little of the love we get back from our community.">Um pouquinho do carinho que a gente recebe da comunidade.</p>
+    </div>
+    <div class="quotes reveal">
+      <figure class="quote">
+        <div class="stars" aria-label="5 de 5">★★★★★</div>
+        <p data-pt="“O Lorenzo foi tão feliz comendo comida brasileira aqui no Canadá. A mãe aqui era só alegria! Lembro como se fosse hoje...”" data-en="“Lorenzo was so happy eating Brazilian food here in Canada. This mom was pure joy! I remember it like it was yesterday...”">“O Lorenzo foi tão feliz comendo comida brasileira aqui no Canadá. A mãe aqui era só alegria! Lembro como se fosse hoje...”</p>
+        <figcaption class="who"><span class="av">S</span><span><b>Simone</b><span data-pt="Cliente · comunidade brasileira" data-en="Customer · Brazilian community">Cliente · comunidade brasileira</span></span></figcaption>
+      </figure>
+      <figure class="quote">
+        <div class="stars" aria-label="5 de 5">★★★★★</div>
+        <p data-pt="“Matou a saudade da comida da minha vó. A feijoada de sábado já virou tradição aqui em casa.”" data-en="“It cured my longing for my grandma's cooking. The Saturday feijoada has become a tradition in our home.”">“Matou a saudade da comida da minha vó. A feijoada de sábado já virou tradição aqui em casa.”</p>
+        <figcaption class="who"><span class="av">M</span><span><b>Marina R.</b><span data-pt="Cliente · Richmond" data-en="Customer · Richmond">Cliente · Richmond</span></span></figcaption>
+      </figure>
+      <figure class="quote">
+        <div class="stars" aria-label="5 de 5">★★★★★</div>
+        <p data-pt="“Os caldos salvam a minha semana — quentinhos, caseiros e uma delícia. Entrega sempre no horário.”" data-en="“The soups save my week — warm, homemade and delicious. Always delivered on time.”">“Os caldos salvam a minha semana — quentinhos, caseiros e uma delícia. Entrega sempre no horário.”</p>
+        <figcaption class="who"><span class="av">D</span><span><b>Daniela P.</b><span data-pt="Cliente · Vancouver" data-en="Customer · Vancouver">Cliente · Vancouver</span></span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LOCATION ===================== -->
+<section class="section section--dark" id="local">
+  <div class="container loc-grid">
+    <div class="reveal">
+      <p class="eyebrow" data-pt="Localização & Atendimento" data-en="Location & Service">Localização & Atendimento</p>
+      <h2 class="sec-head" style="margin-bottom:8px" data-pt="Estamos em Richmond, BC" data-en="We're in Richmond, BC">Estamos em Richmond, BC</h2>
+      <p class="lead" data-pt="Cozinhamos em Richmond, no coração da Grande Vancouver. Fazemos entrega na região e também retirada combinada — tudo pelo WhatsApp." data-en="We cook in Richmond, in the heart of Greater Vancouver. We deliver nearby and offer scheduled pickup — all arranged by WhatsApp.">Cozinhamos em Richmond, no coração da Grande Vancouver. Fazemos entrega na região e também retirada combinada — tudo pelo WhatsApp.</p>
+      <ul class="loc-info">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M1 6h13v9H1zM14 9h4l3 3v3h-7z"/><circle cx="5.5" cy="17.5" r="1.6" fill="currentColor"/><circle cx="17.5" cy="17.5" r="1.6" fill="currentColor"/></svg><span><b data-pt="Entrega" data-en="Delivery">Entrega</b><span data-pt="Richmond e região — disponível, combine pelo WhatsApp" data-en="Richmond & nearby — available, arrange by WhatsApp">Richmond e região — disponível, combine pelo WhatsApp</span></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M6 21V9l6-5 6 5v12M10 21v-6h4v6"/></svg><span><b data-pt="Retirada" data-en="Pickup">Retirada</b><span data-pt="Combine o horário pelo WhatsApp" data-en="Arrange a time by WhatsApp">Combine o horário pelo WhatsApp</span></span></li>
+        <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3L22 9.2l-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 7.1-.9z"/></svg><span><b data-pt="Feijoada aos sábados" data-en="Feijoada on Saturdays">Feijoada aos sábados</b><span data-pt="Nosso xodó da semana — encomende com antecedência" data-en="Our weekly signature — order ahead">Nosso xodó da semana — encomende com antecedência</span></span></li>
+        <li><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9 3 3.5 8.5 3.5 15.4c0 2.4.7 4.7 1.9 6.7L3 29l7.1-2.3c1.9 1 4 1.6 6 1.6 6.9 0 12.5-5.5 12.5-12.4C28.6 8.5 23 3 16 3z"/></svg><span><b data-pt="Encomendas" data-en="Orders">Encomendas</b><span>WhatsApp (778) 918-2328</span></span></li>
+      </ul>
+      <a class="btn btn--primary wa" href="https://wa.me/17789182328"
+         data-msg-pt="Olá! Gostaria de consultar a disponibilidade e a entrega em Richmond 🧡"
+         data-msg-en="Hi! I'd like to check availability and delivery in Richmond 🧡"
+         data-pt="Consultar disponibilidade" data-en="Check availability">Consultar disponibilidade</a>
+    </div>
+    <div class="map-card reveal" aria-hidden="true">
+      <div class="map-card__grid"></div>
+      <svg class="pin" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6a2.5 2.5 0 010 5.5z"/></svg>
+      <h3>Richmond, British Columbia</h3>
+      <p><span class="flags"><svg class="flag" viewBox="0 0 28 20" width="24" height="17"><rect width="28" height="20" rx="3" fill="#fff"/><rect width="7" height="20" fill="#D52B1E"/><rect x="21" width="7" height="20" fill="#D52B1E"/><path d="M14 5l1.3 2.9 3-.9-1.1 2.5 1.6.9-1.8 1.4.4 1.9-2.3-.6L14 17l-1.1-2.5-2.3.6.4-1.9-1.8-1.4 1.6-.9L9.7 7l3 .9z" fill="#D52B1E"/></svg></span> Grande Vancouver</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FINAL CTA ===================== -->
+<section class="section final">
+  <div class="container reveal">
+    <h2 data-pt="Deixe a gente servir felicidade na sua mesa" data-en="Let us serve happiness at your table">Deixe a gente servir felicidade na sua mesa</h2>
+    <p data-pt="Feijoada de sábado e caldos caseiros do Brasil — a um WhatsApp de distância." data-en="Saturday feijoada and homemade Brazilian soups — one WhatsApp away.">Feijoada de sábado e caldos caseiros do Brasil — a um WhatsApp de distância.</p>
+    <a class="btn btn--primary wa" href="https://wa.me/17789182328"
+       data-msg-pt="Olá! Gostaria de fazer um pedido no Taste of Home 🧡"
+       data-msg-en="Hi! I'd like to place an order with Taste of Home 🧡"
+       data-pt="Fazer meu pedido" data-en="Place my order">
+      <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9 3 3.5 8.5 3.5 15.4c0 2.4.7 4.7 1.9 6.7L3 29l7.1-2.3c1.9 1 4 1.6 6 1.6 6.9 0 12.5-5.5 12.5-12.4C28.6 8.5 23 3 16 3zm0 22.6c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-4.2 1.4 1.4-4.1-.3-.4a10 10 0 01-1.6-5.5C5.8 9.9 10.4 5.4 16 5.4S26.2 9.9 26.2 15.4 21.6 25.6 16 25.6z"/></svg>
+      <span data-pt="Fazer meu pedido" data-en="Place my order">Fazer meu pedido</span>
+    </a>
+  </div>
+</section>
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="f-brand">
+        <img class="brand-logo" src="img/logo.jpg" alt="Taste of Home — Sabor de Casa" onerror="this.style.display='none'">
+        <p data-pt="A autêntica comida brasileira, feita com carinho pela Klarissa e pelo Robson em Richmond, BC." data-en="Authentic Brazilian food, made with love by Klarissa and Robson in Richmond, BC.">A autêntica comida brasileira, feita com carinho pela Klarissa e pelo Robson em Richmond, BC.</p>
+        <span class="flags" aria-label="Brasil e Canadá" style="margin-top:12px">
+          <svg class="flag" viewBox="0 0 28 20" width="26" height="19" aria-hidden="true"><rect width="28" height="20" rx="3" fill="#009C3B"/><path d="M14 3.2l10.4 6.8L14 16.8 3.6 10z" fill="#FEDF00"/><circle cx="14" cy="10" r="4" fill="#002776"/></svg>
+          <svg class="flag" viewBox="0 0 28 20" width="26" height="19" aria-hidden="true"><rect width="28" height="20" rx="3" fill="#fff"/><rect width="7" height="20" fill="#D52B1E"/><rect x="21" width="7" height="20" fill="#D52B1E"/><path d="M14 5l1.3 2.9 3-.9-1.1 2.5 1.6.9-1.8 1.4.4 1.9-2.3-.6L14 17l-1.1-2.5-2.3.6.4-1.9-1.8-1.4 1.6-.9L9.7 7l3 .9z" fill="#D52B1E"/></svg>
+        </span>
+      </div>
+      <div>
+        <h4 data-pt="Navegação" data-en="Explore">Navegação</h4>
+        <ul class="f-links">
+          <li><a href="#sobre"    data-pt="Nossa História" data-en="Our Story">Nossa História</a></li>
+          <li><a href="#cardapio" data-pt="Cardápio"        data-en="Menu">Cardápio</a></li>
+          <li><a href="#pedir"    data-pt="Como Pedir"      data-en="How to Order">Como Pedir</a></li>
+          <li><a href="#feedback" data-pt="Feedback"        data-en="Reviews">Feedback</a></li>
+          <li><a href="#local"    data-pt="Localização"     data-en="Location">Localização</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-pt="Contato & Encomendas" data-en="Contact & Orders">Contato & Encomendas</h4>
+        <ul class="f-contact">
+          <li><svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 3C9 3 3.5 8.5 3.5 15.4c0 2.4.7 4.7 1.9 6.7L3 29l7.1-2.3c1.9 1 4 1.6 6 1.6 6.9 0 12.5-5.5 12.5-12.4C28.6 8.5 23 3 16 3z"/></svg><span><a class="wa" href="https://wa.me/17789182328" data-msg-pt="Olá! Gostaria de fazer um pedido no Taste of Home 🧡" data-msg-en="Hi! I'd like to place an order with Taste of Home 🧡"><b style="color:#fff">WhatsApp</b><br>(778) 918-2328</a></span></li>
+          <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.3-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2z"/></svg><span><a href="https://www.instagram.com/taste_of_home_sabor_de_casa/" target="_blank" rel="noopener"><b style="color:#fff">Instagram</b><br>@taste_of_home_sabor_de_casa</a></span></li>
+          <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 7.1-.9z"/></svg><span><b style="color:#fff" data-pt="Feijoada" data-en="Feijoada">Feijoada</b><br><span data-pt="Todo sábado · encomende com antecedência" data-en="Every Saturday · order ahead">Todo sábado · encomende com antecedência</span></span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> Taste of Home — Sabor de Casa · Richmond, BC · Canadá</span>
+      <span class="hand" data-pt="feito com carinho 🧡" data-en="made with love 🧡">feito com carinho 🧡</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== FLOATING WHATSAPP ===================== -->
+<a class="fab wa" href="https://wa.me/17789182328"
+   data-msg-pt="Olá! Gostaria de fazer um pedido no Taste of Home 🧡"
+   data-msg-en="Hi! I'd like to place an order with Taste of Home 🧡"
+   aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9 3 3.5 8.5 3.5 15.4c0 2.4.7 4.7 1.9 6.7L3 29l7.1-2.3c1.9 1 4 1.6 6 1.6 6.9 0 12.5-5.5 12.5-12.4C28.6 8.5 23 3 16 3zm0 22.6c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-4.2 1.4 1.4-4.1-.3-.4a10 10 0 01-1.6-5.5C5.8 9.9 10.4 5.4 16 5.4S26.2 9.9 26.2 15.4 21.6 25.6 16 25.6zm5.7-7.6c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2s-.8 1-1 1.2c-.2.2-.4.2-.7.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.6s-.7-1.7-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.4-1.2 1.2-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.7 5.8 5.1 2.2.9 3 1 4 .9.6-.1 1.8-.8 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg>
+  <span class="fab__txt" data-pt="Pedir Agora" data-en="Order Now">Pedir Agora</span>
+</a>
+
+<script>
+const WA_NUMBER = '17789182328';
+let LANG = 'pt';
+
+function applyWhatsApp(lang){
+  document.querySelectorAll('.wa').forEach(function(el){
+    const msg = el.getAttribute('data-msg-'+lang);
+    if(msg){ el.setAttribute('href','https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(msg)); }
+  });
+}
+function setLang(lang){
+  LANG = lang;
+  document.documentElement.lang = (lang==='pt') ? 'pt-BR' : 'en';
+  document.querySelectorAll('[data-'+lang+']').forEach(function(el){
+    const v = el.getAttribute('data-'+lang);
+    if(v!==null) el.innerHTML = v;
+  });
+  applyWhatsApp(lang);
+  const pt=document.getElementById('lang-pt'), en=document.getElementById('lang-en');
+  if(pt&&en){ pt.setAttribute('aria-pressed', lang==='pt'); en.setAttribute('aria-pressed', lang==='en'); }
+  try{ localStorage.setItem('toh_lang', lang); }catch(e){}
+}
+function toggleNav(btn){
+  const open = btn.getAttribute('aria-expanded')==='true';
+  btn.setAttribute('aria-expanded', !open);
+  document.getElementById('mobile-nav').classList.toggle('open', !open);
+}
+function closeNav(){
+  const b=document.querySelector('.burger');
+  if(b) b.setAttribute('aria-expanded','false');
+  document.getElementById('mobile-nav').classList.remove('open');
+}
+document.addEventListener('DOMContentLoaded', function(){
+  let saved='pt';
+  try{ saved = localStorage.getItem('toh_lang') || 'pt'; }catch(e){}
+  setLang(saved);
+  const y=document.getElementById('year'); if(y) y.textContent = new Date().getFullYear();
+  const io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold:.12, rootMargin:'0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+});
+</script>
+</body>
+</html>

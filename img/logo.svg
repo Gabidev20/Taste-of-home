@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 400" role="img" aria-label="Taste of Home — Sabor de Casa">
+  <!-- oval frame -->
+  <ellipse cx="220" cy="200" rx="205" ry="181" fill="#ffffff" stroke="#4E9A2F" stroke-width="7"/>
+
+  <!-- wordmark -->
+  <g fill="#3C8A28" font-family="Georgia, 'Times New Roman', serif" font-weight="700" text-anchor="middle">
+    <text x="220" y="150" font-size="84" letter-spacing="1">Taste</text>
+    <text x="220" y="232" font-size="84" letter-spacing="1">of Home</text>
+  </g>
+
+  <!-- house + laurel emblem -->
+  <g fill="none" stroke="#C6A45E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M203 268 v-13 l17-13 17 13 v13 z"/>
+    <path d="M215 268 v-9 h10 v9"/>
+    <!-- laurel left -->
+    <path d="M198 270 c-18 -2 -27 -13 -25 -28"/>
+    <path d="M191 264 l-7 -3 M186 258 l-7 -2 M183 251 l-6 -1 M182 244 l-5 0"/>
+    <!-- laurel right -->
+    <path d="M242 270 c18 -2 27 -13 25 -28"/>
+    <path d="M249 264 l7 -3 M254 258 l7 -2 M257 251 l6 -1 M258 244 l5 0"/>
+  </g>
+
+  <!-- flourish divider -->
+  <g stroke="#B5432A" stroke-width="2.2" stroke-linecap="round" fill="#B5432A">
+    <path d="M150 300 h56" fill="none"/>
+    <path d="M290 300 h-56" fill="none"/>
+    <path d="M220 293 l7 7 -7 7 -7 -7 z" stroke="none"/>
+    <circle cx="146" cy="300" r="2.4" stroke="none"/>
+    <circle cx="294" cy="300" r="2.4" stroke="none"/>
+    <path d="M235 300 q6 -6 12 0 M205 300 q-6 -6 -12 0" fill="none" stroke-width="2"/>
+  </g>
+
+  <!-- botanical: rust leaf + green sprig -->
+  <g>
+    <!-- rust leaf -->
+    <path d="M150 358 C150 332 168 314 196 314 C196 340 178 358 150 358 Z" fill="#AE3E28"/>
+    <path d="M156 352 L192 320" stroke="#F1E4CE" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M164 344 l10 2 M172 336 l11 2 M180 328 l10 2 M160 350 l-6 6" stroke="#F1E4CE" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+    <!-- green sprig -->
+    <path d="M196 340 C232 340 266 332 300 316" fill="none" stroke="#7C8A3C" stroke-width="3" stroke-linecap="round"/>
+    <g fill="#8FA046">
+      <path d="M214 334 c6 -8 16 -9 22 -4 c-6 6 -16 7 -22 4 z"/>
+      <path d="M236 330 c6 -8 16 -9 22 -4 c-6 6 -16 7 -22 4 z"/>
+      <path d="M258 324 c6 -8 16 -9 22 -4 c-6 6 -16 7 -22 4 z"/>
+      <path d="M226 340 c7 6 8 15 3 21 c-6 -6 -7 -15 -3 -21 z"/>
+      <path d="M248 335 c7 6 8 15 3 21 c-6 -6 -7 -15 -3 -21 z"/>
+    </g>
+    <circle cx="302" cy="315" r="3" fill="#AE3E28"/>
+  </g>
+</svg>
